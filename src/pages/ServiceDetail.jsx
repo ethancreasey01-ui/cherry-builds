@@ -156,10 +156,27 @@ export default function ServiceDetail() {
           name: service.title,
           description: metaDesc,
           url: `https://www.cherrybuilds.com.au/services/${service.slug}`,
-          provider: { "@id": "https://www.cherrybuilds.com.au/#business" },
+          provider: {
+            "@type": ["GeneralContractor", "LocalBusiness"],
+            "@id": "https://www.cherrybuilds.com.au/#business",
+            name: "Cherry Builds",
+            url: "https://www.cherrybuilds.com.au",
+            telephone: "+61408827996",
+          },
           areaServed: "Melbourne, Victoria, Australia",
           serviceType: "Home Renovation",
         })}</script>
+        {service.faqs?.length > 0 && (
+          <script type="application/ld+json">{JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: service.faqs.map((faq) => ({
+              "@type": "Question",
+              name: faq.q,
+              acceptedAnswer: { "@type": "Answer", text: faq.a },
+            })),
+          })}</script>
+        )}
       </Helmet>
       <ScrollProgress />
       {/* Hero */}
@@ -178,12 +195,16 @@ export default function ServiceDetail() {
               All Services
             </Link>
             <div className="flex w-fit items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold mb-4 border" style={{ backgroundColor: "rgba(163,52,62,0.25)", borderColor: "rgba(163,52,62,0.4)", color: "#f49ba0" }}>
-              Cherry Builds Service
+              Melbourne · Bayside · Mornington Peninsula
             </div>
             <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-white leading-tight">
               {service.title}
             </h1>
             <p className="mt-3 text-neutral-300 text-lg max-w-xl">{service.desc}</p>
+            <p className="mt-3 text-neutral-400 text-sm max-w-xl">
+              Melbourne builder serving Brighton, Hampton, Sandringham, Cheltenham, the Mornington Peninsula and inner Melbourne.
+              VBA Licence DB-71349 · Fully insured · Master Builders member.
+            </p>
           </motion.div>
         </div>
       </section>

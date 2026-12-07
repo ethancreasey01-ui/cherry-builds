@@ -65,7 +65,10 @@ const schemaLocalBusiness = {
     "@type": "ImageObject",
     url: "https://www.cherrybuilds.com.au/logos/cherry-builds-navbar.png",
   },
-  sameAs: ["https://www.facebook.com/cherrybuilds"],
+  sameAs: [
+    "https://www.facebook.com/cherrybuilds",
+    "https://www.instagram.com/cherrybuildsmelb/",
+  ],
 };
 
 const schemaServices = {
